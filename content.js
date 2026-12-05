@@ -2,7 +2,6 @@
 // Instead: while the player shows its ad countdown, mute and play at 16x; restore afterwards.
 // ponytail: class-substring selectors; Amazon renames player classes now and then, update AD_SEL when ads stop being skipped.
 const AD_SEL = '[class*="ad-timer"], [class*="adtimeindicator"], [class*="AdTimer"]';
-const SKIP_SEL = '[class*="skipelement"], [class*="adSkipButton"], button[aria-label*="Skip" i]';
 
 let saved = null; // { video, muted, rate } while an ad is playing
 
@@ -16,8 +15,6 @@ function mainVideo() {
 
 setInterval(() => {
   const inAd = [...document.querySelectorAll(AD_SEL)].some(visible);
-  // Only during ads: the same skip element is used for "Skip Recap"/"Skip Intro", which we must leave alone.
-  if (inAd) document.querySelectorAll(SKIP_SEL).forEach(b => visible(b) && b.click());
   const video = mainVideo();
   if (!video) return;
 

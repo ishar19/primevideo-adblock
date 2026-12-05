@@ -1,6 +1,6 @@
 # Prime Video Ad Skipper
 
-Chrome extension that mutes Prime Video ads and plays them at 16x speed, then puts your volume and speed back when the ad ends. It also clicks "Skip" when Prime Video shows one.
+Chrome extension that mutes Prime Video ads and plays them at 16x speed, then puts your volume and speed back when the ad ends.
 
 Prime Video builds ads into the video stream itself, so network ad blockers can't remove them. This extension watches for the player's ad countdown instead.
 
