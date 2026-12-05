@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Prime Video Ad Skipper",
+  "version": "0.1.0",
+  "description": "Mutes and fast-forwards Prime Video ads.",
+  "content_scripts": [{
+    "matches": ["*://*.primevideo.com/*", "*://*.amazon.com/*", "*://*.amazon.co.uk/*", "*://*.amazon.de/*", "*://*.amazon.in/*"],
+    "js": ["content.js"],
+    "all_frames": true
+  }]
+}
