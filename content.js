@@ -15,9 +15,9 @@ function mainVideo() {
 }
 
 setInterval(() => {
-  document.querySelectorAll(SKIP_SEL).forEach(b => visible(b) && b.click());
-
   const inAd = [...document.querySelectorAll(AD_SEL)].some(visible);
+  // Only during ads: the same skip element is used for "Skip Recap"/"Skip Intro", which we must leave alone.
+  if (inAd) document.querySelectorAll(SKIP_SEL).forEach(b => visible(b) && b.click());
   const video = mainVideo();
   if (!video) return;
 
